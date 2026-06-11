@@ -1,0 +1,8 @@
+title: OpenDyslexic Keyboard
+description: iOS keyboard extension using the OpenDyslexic typeface
+theme: minima
+
+markdown: kramdown
+
+header_pages:
+  - privacy-policy.md

@@ -1,0 +1,88 @@
+name: DyslexicKeyboard
+options:
+  bundleIdPrefix: com.emmanuel
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+packages:
+  KeyboardKit:
+    url: https://github.com/KeyboardKit/KeyboardKit
+    exactVersion: 9.9.1
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: A95U389KS6
+    CURRENT_PROJECT_VERSION: 1
+    MARKETING_VERSION: 1.0.0
+
+targets:
+  DyslexicKeyboard:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - Shared
+      - path: Fonts
+        buildPhase: resources
+    dependencies:
+      - target: DyslexicKeys
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.emmanuel.DyslexicKeyboard
+        TARGETED_DEVICE_FAMILY: "1,2"
+    entitlements:
+      path: App/DyslexicKeyboard.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.emmanuel.DyslexicKeyboard
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: OpenDyslexic
+        UILaunchScreen: {}
+        UIAppFonts:
+          - OpenDyslexic-Regular.otf
+          - OpenDyslexic-Bold.otf
+          - OpenDyslexic-Italic.otf
+          - OpenDyslexic-Bold-Italic.otf
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+
+  DyslexicKeys:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Keyboard
+      - Shared
+      - path: Fonts
+        buildPhase: resources
+    dependencies:
+      - package: KeyboardKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.emmanuel.DyslexicKeyboard.keyboard
+        APPLICATION_EXTENSION_API_ONLY: true
+        TARGETED_DEVICE_FAMILY: "1,2"
+    entitlements:
+      path: Keyboard/DyslexicKeys.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.emmanuel.DyslexicKeyboard
+    info:
+      path: Keyboard/Info.plist
+      properties:
+        CFBundleDisplayName: OpenDyslexic
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
+          NSExtensionAttributes:
+            IsASCIICapable: false
+            PrefersRightToLeft: false
+            PrimaryLanguage: en-US
+            RequestsOpenAccess: true
