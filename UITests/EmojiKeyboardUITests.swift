@@ -85,13 +85,29 @@ final class EmojiKeyboardUITests: XCTestCase {
         )
         attachScreenshot(named: "4-back-to-alphabetic")
 
+        // Type a word and make sure suggestions show up in
+        // the toolbar (rendered in the OpenDyslexic font).
+        for key in ["space", "h", "e", "l"] {
+            let keyElement = element(in: app, labeledCaseInsensitive: key)
+            XCTAssertTrue(keyElement.waitForExistence(timeout: 3), "Key '\(key)' should exist")
+            keyElement.tap()
+        }
+        let suggestion = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label BEGINSWITH[c] 'hel'"))
+            .firstMatch
+        XCTAssertTrue(
+            suggestion.waitForExistence(timeout: 5),
+            "The toolbar should suggest completions for 'hel'"
+        )
+        attachScreenshot(named: "5-suggestion-toolbar")
+
         // Tapping passive content outside the field should
         // dismiss the keyboard.
         let keyboard = app.keyboards.firstMatch
         app.staticTexts["Try it"].firstMatch.tap()
         waitForDisappearance(of: keyboard, timeout: 5)
         XCTAssertFalse(keyboard.exists, "Tapping outside the field should dismiss the keyboard")
-        attachScreenshot(named: "5-keyboard-dismissed")
+        attachScreenshot(named: "6-keyboard-dismissed")
     }
 
     private func waitForDisappearance(of element: XCUIElement, timeout: TimeInterval) {
@@ -144,6 +160,12 @@ final class EmojiKeyboardUITests: XCTestCase {
     private func element(in app: XCUIApplication, labeled label: String) -> XCUIElement {
         app.descendants(matching: .any)
             .matching(NSPredicate(format: "label == %@", label))
+            .firstMatch
+    }
+
+    private func element(in app: XCUIApplication, labeledCaseInsensitive label: String) -> XCUIElement {
+        app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label ==[c] %@", label))
             .firstMatch
     }
 

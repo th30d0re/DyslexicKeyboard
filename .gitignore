@@ -35,3 +35,9 @@ fastlane/test_output
 
 # Code Injection
 iOSInjectionProject/
+
+# Local documentation dumps (docs/ is the GitHub Pages root —
+# committing these would publish ~100 MB to the site)
+docs/dyslexickeyboard-docc/
+docs/swift-docs/
+docs/xcode-docs/

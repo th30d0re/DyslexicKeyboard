@@ -55,12 +55,15 @@ struct DyslexicKeyboardView: View {
                 // above the top key row is removed entirely.
                 if DyslexicSettings.isSuggestionToolbarEnabled {
                     params.view
-                        .font(.custom(OpenDyslexicFont.regular, size: 14))
                 } else {
                     EmptyView()
                 }
             }
         )
+        // A plain .font() modifier doesn't reach the toolbar
+        // items — they draw with the style's titleFont — so
+        // the font is restyled through the toolbar style.
+        .autocompleteToolbarStyle(Self.toolbarStyle)
         .keyboardButtonStyle { params in
             var style = params.standardStyle(for: keyboardContext)
             // The standard style sets nativeFont, which takes
@@ -71,6 +74,17 @@ struct DyslexicKeyboardView: View {
             return style
         }
     }
+
+    /// The standard toolbar style with both item fonts
+    /// swapped for OpenDyslexic. Starting from the standard
+    /// styles keeps the autocorrect item's background.
+    private static let toolbarStyle: Autocomplete.ToolbarStyle = {
+        var item = Autocomplete.ToolbarItemStyle.standard
+        item.titleFont = .custom(OpenDyslexicFont.regular, size: 14)
+        var autocorrectItem = Autocomplete.ToolbarItemStyle.standardAutocorrect
+        autocorrectItem.titleFont = .custom(OpenDyslexicFont.bold, size: 14)
+        return .init(item: item, autocorrectItem: autocorrectItem)
+    }()
 
     private func dyslexicFont(for action: KeyboardAction) -> KeyboardFont {
         let standardSize = action.standardButtonFontSize(for: keyboardContext)
