@@ -38,7 +38,17 @@ struct DyslexicKeyboardView: View {
             buttonContent: { $0.view },
             buttonView: { $0.view },
             collapsedView: { $0.view },
-            emojiKeyboard: { $0.view },
+            emojiKeyboard: { params in
+                // The open-source KeyboardKit tier only ships
+                // an empty placeholder emoji keyboard, and the
+                // emoji key is removed from the layout unless
+                // a custom view is injected here.
+                DyslexicEmojiKeyboard(
+                    services: services,
+                    state: state,
+                    style: params.style
+                )
+            },
             toolbar: { params in
                 // The toolbar is only rendered when the user
                 // enables suggestions; otherwise the strip

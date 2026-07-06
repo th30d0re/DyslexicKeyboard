@@ -11,6 +11,7 @@ struct ContentView: View {
     @State private var hapticsEnabled = DyslexicSettings.isHapticFeedbackEnabled
     @State private var hapticIntensity = DyslexicSettings.hapticIntensity
     @State private var suggestionsEnabled = DyslexicSettings.isSuggestionToolbarEnabled
+    @FocusState private var isTestFieldFocused: Bool
 
     var body: some View {
         NavigationStack {
@@ -83,6 +84,8 @@ struct ContentView: View {
                     TextField("Tap here, then pick the keyboard with the globe key", text: $testText, axis: .vertical)
                         .font(.custom(OpenDyslexicFont.regular, size: 17))
                         .lineLimit(3...6)
+                        .focused($isTestFieldFocused)
+                        .accessibilityIdentifier("try-keyboard-field")
                 }
 
                 Section("Font preview") {
@@ -110,6 +113,12 @@ struct ContentView: View {
                 }
             }
             .navigationTitle("OpenDyslexic")
+            .scrollDismissesKeyboard(.immediately)
+            // A plain (non-simultaneous) gesture loses to any
+            // child interaction — the text field, toggles and
+            // sliders keep their taps — so only taps on
+            // passive content dismiss the keyboard.
+            .gesture(TapGesture().onEnded { isTestFieldFocused = false })
         }
     }
 

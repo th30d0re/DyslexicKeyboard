@@ -30,6 +30,9 @@ targets:
     dependencies:
       - target: DyslexicKeys
         embed: true
+    scheme:
+      testTargets:
+        - DyslexicKeyboardUITests
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.emmanuel.DyslexicKeyboard
@@ -86,3 +89,16 @@ targets:
             PrefersRightToLeft: false
             PrimaryLanguage: en-US
             RequestsOpenAccess: true
+
+  DyslexicKeyboardUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - UITests
+    dependencies:
+      - target: DyslexicKeyboard
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.emmanuel.DyslexicKeyboard.uitests
+        GENERATE_INFOPLIST_FILE: true
+        TEST_TARGET_NAME: DyslexicKeyboard

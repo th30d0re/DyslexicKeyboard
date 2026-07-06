@@ -21,6 +21,7 @@ class KeyboardViewController: KeyboardInputViewController {
             guard let self else { return }
             self.services.actionHandler = DyslexicActionHandler(controller: self)
             self.services.autocompleteService = DyslexicAutocompleteService()
+            self.services.layoutService = DyslexicLayoutService()
             self.state.feedbackContext.settings.isHapticFeedbackEnabled = true
             self.state.autocompleteContext.settings.isAutocompleteEnabled =
                 DyslexicSettings.isSuggestionToolbarEnabled

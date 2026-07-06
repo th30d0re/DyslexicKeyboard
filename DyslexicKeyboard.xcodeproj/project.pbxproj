@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 54;
+	objectVersion = 63;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -19,6 +19,7 @@
 		35D87CDDBDD8E013A78159DC /* DyslexicSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AE359A3C1050541042CC0D7 /* DyslexicSettings.swift */; };
 		42CDFE0D8B66139241F15EF6 /* OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = F8B331C95BB53078ADE88600 /* OFL.txt */; };
 		5A75777A7A16209DF3932297 /* KeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A62A6DC88B6957AA057C916F /* KeyboardViewController.swift */; };
+		5ED42C4E397766BE9540A469 /* EmojiKeyboardUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1415CD80FEE0B95D744FE7D /* EmojiKeyboardUITests.swift */; };
 		82329CA1A9E7438F37C11A39 /* PrivacyPolicyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AE4D4C2A7C6123F3FA94D84 /* PrivacyPolicyView.swift */; };
 		876553D24EA7034DB297B06A /* DyslexicKeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A7C610CB82AFD4FE11F44A8 /* DyslexicKeyboardView.swift */; };
 		9FB8EBEE15C8CC64D7C78F37 /* OpenDyslexic-Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 44862154CC4597A73A9BE1F4 /* OpenDyslexic-Bold.otf */; };
@@ -26,14 +27,23 @@
 		D0F7D60B8D54601F59267A44 /* DyslexicActionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F47CDA3F43EFB257D23E3C2 /* DyslexicActionHandler.swift */; };
 		D8CF2C7788291EC5E41DA1ED /* OpenDyslexic-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = 9967EEDFAFA0E11463AE6D23 /* OpenDyslexic-Regular.otf */; };
 		DCC14F8AA51E7F94BD98AC4B /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3027380D4209CB3F3B1069C /* ContentView.swift */; };
+		E00D4881A54748788C496D96 /* DyslexicEmojiKeyboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B083B5D47324D716DAD1D66A /* DyslexicEmojiKeyboard.swift */; };
 		E592BDC505EBA8D0B126F5E6 /* DyslexicKeys.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = EC4E1B07DA462F53346B5F92 /* DyslexicKeys.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		E67728E830A17D20F2D0C114 /* DyslexicAutocompleteService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33F502367F1EFBF72EE17DDF /* DyslexicAutocompleteService.swift */; };
 		E7DCCD04517B21166021B1CC /* CreditsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0B0DBCFA34C28430AF7B5B /* CreditsView.swift */; };
 		EE9623095696778E7B263501 /* KeyboardKit in Frameworks */ = {isa = PBXBuildFile; productRef = 10B6BD176AA55C04E05609D0 /* KeyboardKit */; };
 		F8522BA2C07406F9BB54F86F /* OpenDyslexic-Bold-Italic.otf in Resources */ = {isa = PBXBuildFile; fileRef = 31C7781F2FE5CE1ADBA29952 /* OpenDyslexic-Bold-Italic.otf */; };
+		FDE51946C168ADE648153E1A /* DyslexicLayoutService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B2892F3AA68D6C3885A18DE /* DyslexicLayoutService.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		27E09CE7A91822D9B1EA4DF3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 30593109AA067266F45AB206 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E6CB8794898C66C80986CDB7;
+			remoteInfo = DyslexicKeyboard;
+		};
 		6720047A19171753637C8413 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 30593109AA067266F45AB206 /* Project object */;
@@ -61,6 +71,7 @@
 		0AE4D4C2A7C6123F3FA94D84 /* PrivacyPolicyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyPolicyView.swift; sourceTree = "<group>"; };
 		0F47CDA3F43EFB257D23E3C2 /* DyslexicActionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DyslexicActionHandler.swift; sourceTree = "<group>"; };
 		2A7C610CB82AFD4FE11F44A8 /* DyslexicKeyboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DyslexicKeyboardView.swift; sourceTree = "<group>"; };
+		2AE2BA438CF32822FF1DD254 /* DyslexicKeyboardUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = DyslexicKeyboardUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		31C7781F2FE5CE1ADBA29952 /* OpenDyslexic-Bold-Italic.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "OpenDyslexic-Bold-Italic.otf"; sourceTree = "<group>"; };
 		33F502367F1EFBF72EE17DDF /* DyslexicAutocompleteService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DyslexicAutocompleteService.swift; sourceTree = "<group>"; };
 		34DC6E9751F55459DAD88871 /* DyslexicKeys.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DyslexicKeys.entitlements; sourceTree = "<group>"; };
@@ -69,14 +80,17 @@
 		44862154CC4597A73A9BE1F4 /* OpenDyslexic-Bold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "OpenDyslexic-Bold.otf"; sourceTree = "<group>"; };
 		45B9E01257BAB17DA6C72BD8 /* DyslexicKeyboard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DyslexicKeyboard.entitlements; sourceTree = "<group>"; };
 		5AE359A3C1050541042CC0D7 /* DyslexicSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DyslexicSettings.swift; sourceTree = "<group>"; };
+		6B2892F3AA68D6C3885A18DE /* DyslexicLayoutService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DyslexicLayoutService.swift; sourceTree = "<group>"; };
 		83408840F9D8F0CAA2B1CCC9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		9967EEDFAFA0E11463AE6D23 /* OpenDyslexic-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "OpenDyslexic-Regular.otf"; sourceTree = "<group>"; };
 		A62A6DC88B6957AA057C916F /* KeyboardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardViewController.swift; sourceTree = "<group>"; };
-		AA5F0667C072D64205FB8FA7 /* DyslexicKeyboard.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = DyslexicKeyboard.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA5F0667C072D64205FB8FA7 /* DyslexicKeyboard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DyslexicKeyboard.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B083B5D47324D716DAD1D66A /* DyslexicEmojiKeyboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DyslexicEmojiKeyboard.swift; sourceTree = "<group>"; };
 		B24C15FF35901FFB5E116538 /* OpenDyslexic-Italic.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "OpenDyslexic-Italic.otf"; sourceTree = "<group>"; };
 		E3027380D4209CB3F3B1069C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		E9F0FFDD043D36CCE80EA8C8 /* DyslexicKeyboardApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DyslexicKeyboardApp.swift; sourceTree = "<group>"; };
-		EC4E1B07DA462F53346B5F92 /* DyslexicKeys.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = DyslexicKeys.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		EC4E1B07DA462F53346B5F92 /* DyslexicKeys.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DyslexicKeys.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		F1415CD80FEE0B95D744FE7D /* EmojiKeyboardUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiKeyboardUITests.swift; sourceTree = "<group>"; };
 		F8B331C95BB53078ADE88600 /* OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = OFL.txt; sourceTree = "<group>"; };
 		FC0B0DBCFA34C28430AF7B5B /* CreditsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreditsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -97,6 +111,7 @@
 			isa = PBXGroup;
 			children = (
 				AA5F0667C072D64205FB8FA7 /* DyslexicKeyboard.app */,
+				2AE2BA438CF32822FF1DD254 /* DyslexicKeyboardUITests.xctest */,
 				EC4E1B07DA462F53346B5F92 /* DyslexicKeys.appex */,
 			);
 			name = Products;
@@ -129,8 +144,10 @@
 			children = (
 				0F47CDA3F43EFB257D23E3C2 /* DyslexicActionHandler.swift */,
 				33F502367F1EFBF72EE17DDF /* DyslexicAutocompleteService.swift */,
+				B083B5D47324D716DAD1D66A /* DyslexicEmojiKeyboard.swift */,
 				2A7C610CB82AFD4FE11F44A8 /* DyslexicKeyboardView.swift */,
 				34DC6E9751F55459DAD88871 /* DyslexicKeys.entitlements */,
+				6B2892F3AA68D6C3885A18DE /* DyslexicLayoutService.swift */,
 				429020017BC2E6437A0B6050 /* Info.plist */,
 				A62A6DC88B6957AA057C916F /* KeyboardViewController.swift */,
 			);
@@ -156,13 +173,40 @@
 				CD8050AE66B44BE6A3960E48 /* Fonts */,
 				A6C168DA0049D249AFBA9A36 /* Keyboard */,
 				880EC0FE30645A52AFA0BF2E /* Shared */,
+				E5F4B579339745D4128C260D /* UITests */,
 				3D1CB4375B6AC316BA27914C /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		E5F4B579339745D4128C260D /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				F1415CD80FEE0B95D744FE7D /* EmojiKeyboardUITests.swift */,
+			);
+			path = UITests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		8A40452A9D80D97A0DD3AF0A /* DyslexicKeyboardUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 17FF611A0C2B744582866A7C /* Build configuration list for PBXNativeTarget "DyslexicKeyboardUITests" */;
+			buildPhases = (
+				A742EAB72591591AE6A18837 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C6BCEF60B944464037178238 /* PBXTargetDependency */,
+			);
+			name = DyslexicKeyboardUITests;
+			packageProductDependencies = (
+			);
+			productName = DyslexicKeyboardUITests;
+			productReference = 2AE2BA438CF32822FF1DD254 /* DyslexicKeyboardUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		D1CDC72A68ABAF6E38FF1AE4 /* DyslexicKeys */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 371099E13B9A856EB2B7F0D9 /* Build configuration list for PBXNativeTarget "DyslexicKeys" */;
@@ -212,12 +256,15 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
-					D1CDC72A68ABAF6E38FF1AE4 = {
+					8A40452A9D80D97A0DD3AF0A = {
 						DevelopmentTeam = A95U389KS6;
+						ProvisioningStyle = Automatic;
+						TestTargetID = E6CB8794898C66C80986CDB7;
+					};
+					D1CDC72A68ABAF6E38FF1AE4 = {
 						ProvisioningStyle = Automatic;
 					};
 					E6CB8794898C66C80986CDB7 = {
-						DevelopmentTeam = A95U389KS6;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -235,11 +282,11 @@
 			packageReferences = (
 				529379AE86433EDF38B8DFAF /* XCRemoteSwiftPackageReference "KeyboardKit" */,
 			);
-			preferredProjectObjectVersion = 54;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				E6CB8794898C66C80986CDB7 /* DyslexicKeyboard */,
+				8A40452A9D80D97A0DD3AF0A /* DyslexicKeyboardUITests */,
 				D1CDC72A68ABAF6E38FF1AE4 /* DyslexicKeys */,
 			);
 		};
@@ -273,13 +320,23 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		A742EAB72591591AE6A18837 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5ED42C4E397766BE9540A469 /* EmojiKeyboardUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C05B50F7088E054568232480 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				D0F7D60B8D54601F59267A44 /* DyslexicActionHandler.swift in Sources */,
 				E67728E830A17D20F2D0C114 /* DyslexicAutocompleteService.swift in Sources */,
+				E00D4881A54748788C496D96 /* DyslexicEmojiKeyboard.swift in Sources */,
 				876553D24EA7034DB297B06A /* DyslexicKeyboardView.swift in Sources */,
+				FDE51946C168ADE648153E1A /* DyslexicLayoutService.swift in Sources */,
 				092E6C9B27DEA4DFB1278F70 /* DyslexicSettings.swift in Sources */,
 				5A75777A7A16209DF3932297 /* KeyboardViewController.swift in Sources */,
 				CE34F343D569A694F62B98A8 /* OpenDyslexicFont.swift in Sources */,
@@ -307,6 +364,11 @@
 			target = D1CDC72A68ABAF6E38FF1AE4 /* DyslexicKeys */;
 			targetProxy = 6720047A19171753637C8413 /* PBXContainerItemProxy */;
 		};
+		C6BCEF60B944464037178238 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E6CB8794898C66C80986CDB7 /* DyslexicKeyboard */;
+			targetProxy = 27E09CE7A91822D9B1EA4DF3 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
@@ -316,6 +378,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = App/DyslexicKeyboard.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = PSSP6VP63G;
 				INFOPLIST_FILE = App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -387,12 +450,30 @@
 			};
 			name = Release;
 		};
+		506522DBCE725A2D87970398 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.emmanuel.DyslexicKeyboard.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = DyslexicKeyboard;
+			};
+			name = Debug;
+		};
 		81E3FDCD89524BEBA3C96AB3 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = App/DyslexicKeyboard.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = PSSP6VP63G;
 				INFOPLIST_FILE = App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -476,6 +557,7 @@
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_ENTITLEMENTS = Keyboard/DyslexicKeys.entitlements;
+				DEVELOPMENT_TEAM = PSSP6VP63G;
 				INFOPLIST_FILE = Keyboard/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -488,11 +570,29 @@
 			};
 			name = Debug;
 		};
+		C6A98E735F33F71C8B5EC774 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.emmanuel.DyslexicKeyboard.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = DyslexicKeyboard;
+			};
+			name = Release;
+		};
 		EF6FB2FFB5EBBD5E855148F5 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_ENTITLEMENTS = Keyboard/DyslexicKeys.entitlements;
+				DEVELOPMENT_TEAM = PSSP6VP63G;
 				INFOPLIST_FILE = Keyboard/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -513,6 +613,15 @@
 			buildConfigurations = (
 				89F71AA9096C1A9BD5672031 /* Debug */,
 				280F362806E9825DB72B9700 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		17FF611A0C2B744582866A7C /* Build configuration list for PBXNativeTarget "DyslexicKeyboardUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				506522DBCE725A2D87970398 /* Debug */,
+				C6A98E735F33F71C8B5EC774 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
