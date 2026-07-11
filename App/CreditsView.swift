@@ -10,49 +10,69 @@ struct CreditsView: View {
     var body: some View {
         List {
             Section {
-                Text("OpenDyslexic is a typeface designed to increase readability for readers with dyslexia. This app bundles the unmodified OpenDyslexic font files under the SIL Open Font License.")
-                    .font(.custom(OpenDyslexicFont.regular, size: 15))
+                Text("OpenDyslexic is a typeface designed to increase readability for readers with dyslexia. Dyboard bundles the unmodified OpenDyslexic font files under the SIL Open Font License.")
+                    .font(.custom(OpenDyslexicFont.regular, size: 14))
             } header: {
                 Text("OpenDyslexic")
+                    .font(.custom(OpenDyslexicFont.bold, size: 12))
             }
 
             Section {
-                LabeledContent("Author") {
+                LabeledContent {
                     Text("Abbie Gonzalez")
+                        .font(.custom(OpenDyslexicFont.regular, size: 14))
+                } label: {
+                    Text("Author")
+                        .font(.custom(OpenDyslexicFont.regular, size: 14))
                 }
                 if let url = URL(string: "https://opendyslexic.org") {
                     Link(destination: url) {
-                        Label("opendyslexic.org", systemImage: "link")
+                        Label {
+                            Text("opendyslexic.org")
+                                .font(.custom(OpenDyslexicFont.regular, size: 14))
+                        } icon: {
+                            Image(systemName: "link")
+                        }
                     }
                 }
-                NavigationLink("SIL Open Font License 1.1") {
+                NavigationLink {
                     LicenseTextView(
                         title: "SIL Open Font License 1.1",
                         resourceName: "OFL",
                         resourceExtension: "txt"
                     )
+                } label: {
+                    Text("SIL Open Font License 1.1")
+                        .font(.custom(OpenDyslexicFont.regular, size: 14))
                 }
             }
 
             Section {
                 Text("KeyboardKit 9.9.1 — Copyright (c) Daniel Saidi. Licensed under the MIT License.")
-                    .font(.footnote)
+                    .font(.custom(OpenDyslexicFont.regular, size: 12))
                     .foregroundStyle(.secondary)
                 if let url = URL(string: "https://github.com/KeyboardKit/KeyboardKit") {
                     Link(destination: url) {
-                        Label("github.com/KeyboardKit/KeyboardKit", systemImage: "link")
+                        Label {
+                            Text("github.com/KeyboardKit/KeyboardKit")
+                                .font(.custom(OpenDyslexicFont.regular, size: 14))
+                        } icon: {
+                            Image(systemName: "link")
+                        }
                     }
                 }
             } header: {
                 Text("KeyboardKit")
+                    .font(.custom(OpenDyslexicFont.bold, size: 12))
             }
 
             Section {
-                Text("The application source code in this repository is licensed under the MIT License. See LICENSE in the project root.")
-                    .font(.footnote)
+                Text("Dyboard's source code is licensed under the MIT License. See LICENSE in the project root.")
+                    .font(.custom(OpenDyslexicFont.regular, size: 12))
                     .foregroundStyle(.secondary)
             } header: {
-                Text("This app")
+                Text("Dyboard")
+                    .font(.custom(OpenDyslexicFont.bold, size: 12))
             }
         }
         .navigationTitle("Credits & Licenses")
@@ -71,7 +91,7 @@ private struct LicenseTextView: View {
     var body: some View {
         ScrollView {
             Text(licenseText)
-                .font(.system(.footnote, design: .monospaced))
+                .font(.custom(OpenDyslexicFont.regular, size: 12))
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
                 .textSelection(.enabled)

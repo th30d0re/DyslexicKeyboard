@@ -3,11 +3,11 @@ layout: default
 title: Privacy Policy
 ---
 
-# Privacy Policy — OpenDyslexic Keyboard
+# Privacy Policy — Dyboard
 
 **Last updated:** June 10, 2026
 
-OpenDyslexic Keyboard ("the app") is developed by Emmanuel. This policy explains how the app handles information.
+Dyboard ("the app") is developed by Emmanuel. This policy explains how the app handles information.
 
 ## Summary
 
@@ -41,7 +41,7 @@ iOS asks whether to grant **Full Access** when you add a third-party keyboard.
 
 - **The keyboard works without Full Access.** You can type normally even if Full Access is off.
 - **Full Access is requested only for haptic feedback** (vibration on key press). It is not used to read, record, or transmit your typing.
-- You can change this at any time: **Settings → General → Keyboard → Keyboards → OpenDyslexic → Allow Full Access**.
+- You can change this at any time: **Settings → General → Keyboard → Keyboards → Dyboard → Allow Full Access**.
 
 ## Third-party services
 
@@ -59,4 +59,4 @@ If this policy changes, the updated version will be posted at this URL and refle
 
 ## Contact
 
-Questions about this policy can be sent through the [App Store listing](https://github.com/th30d0re/DyslexicKeyboard) for OpenDyslexic Keyboard or via [GitHub Issues](https://github.com/th30d0re/DyslexicKeyboard/issues).
+Questions about this policy can be sent through the [App Store listing](https://github.com/th30d0re/DyslexicKeyboard) for Dyboard or via [GitHub Issues](https://github.com/th30d0re/DyslexicKeyboard/issues).

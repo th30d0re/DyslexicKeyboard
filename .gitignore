@@ -41,3 +41,6 @@ iOSInjectionProject/
 docs/dyslexickeyboard-docc/
 docs/swift-docs/
 docs/xcode-docs/
+
+# Local agent memory
+.eocon/

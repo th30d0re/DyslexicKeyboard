@@ -26,6 +26,10 @@ struct DyslexicKeyboardView: View {
     /// keeps the layout in sync.
     @ObservedObject private var keyboardContext: KeyboardContext
 
+    /// Tracks whether the user tapped the emoji search bar and
+    /// is currently typing a query on the alphabetic keyboard.
+    @State private var isSearchingEmojis = false
+
     /// OpenDyslexic has heavy bottom-weighted glyphs and a
     /// tall x-height, so it renders larger than the system
     /// font at the same point size. Scale down to fit keys.
@@ -46,14 +50,24 @@ struct DyslexicKeyboardView: View {
                 DyslexicEmojiKeyboard(
                     services: services,
                     state: state,
-                    style: params.style
+                    style: params.style,
+                    isSearching: $isSearchingEmojis
                 )
             },
             toolbar: { params in
-                // The toolbar is only rendered when the user
-                // enables suggestions; otherwise the strip
-                // above the top key row is removed entirely.
-                if DyslexicSettings.isSuggestionToolbarEnabled {
+                // During emoji search, replace the standard
+                // suggestion toolbar with horizontally scrolling
+                // emoji results that match the typed query.
+                if isSearchingEmojis {
+                    EmojiSearchToolbar(
+                        services: services,
+                        state: state,
+                        onCancel: {
+                            isSearchingEmojis = false
+                            state.keyboardContext.keyboardType = .emojis
+                        }
+                    )
+                } else if DyslexicSettings.isSuggestionToolbarEnabled {
                     params.view
                 } else {
                     EmptyView()
@@ -72,6 +86,12 @@ struct DyslexicKeyboardView: View {
             style.keyboardFont = dyslexicFont(for: params.action)
             style.fontWeight = nil
             return style
+        }
+        .onChange(of: keyboardContext.keyboardType) { newType in
+            // Leaving the alphabetic keyboard exits emoji search.
+            if newType != .alphabetic {
+                isSearchingEmojis = false
+            }
         }
     }
 
@@ -93,5 +113,94 @@ struct DyslexicKeyboardView: View {
             ? OpenDyslexicFont.bold
             : OpenDyslexicFont.regular
         return .custom(name, size: size)
+    }
+}
+
+/// A toolbar that shows emoji search results above the
+/// alphabetic keys while the user is typing an emoji query.
+private struct EmojiSearchToolbar: View {
+
+    let services: Keyboard.Services
+    let state: Keyboard.State
+    let onCancel: () -> Void
+
+    /// The text document proxy does not publish changes when
+    /// the user types, so the current search word is polled on
+    /// a short timer while this toolbar is visible.
+    @State private var query = ""
+
+    private var matchingEmojis: [Emoji] {
+        guard !query.isEmpty else { return [] }
+        return Emoji.all.matching(query, in: state.keyboardContext.locale)
+    }
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Button {
+                onCancel()
+            } label: {
+                Text("Cancel")
+                    .font(.custom(OpenDyslexicFont.regular, size: 14))
+                    .foregroundStyle(.primary)
+            }
+            .buttonStyle(.plain)
+
+            Divider()
+
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    if matchingEmojis.isEmpty {
+                        Text("No matching emojis")
+                            .font(.custom(OpenDyslexicFont.regular, size: 14))
+                            .foregroundStyle(.secondary)
+                    } else {
+                        ForEach(matchingEmojis, id: \.char) { emoji in
+                            Button {
+                                insert(emoji)
+                            } label: {
+                                Text(emoji.char)
+                                    .font(.title2)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
+                .padding(.horizontal, 4)
+            }
+        }
+        .padding(.horizontal, 8)
+        .frame(height: 44)
+        .background(Color.keyboardBackground)
+        .onAppear { startRefreshTimer() }
+        .onDisappear { stopRefreshTimer() }
+    }
+
+    /// Inserts the picked emoji and removes the search query
+    /// word so the result behaves like the standard iOS emoji
+    /// search.
+    private func insert(_ emoji: Emoji) {
+        state.keyboardContext.textDocumentProxy.replaceCurrentWord(with: emoji.char)
+        services.actionHandler.triggerFeedback(for: .release, on: .emoji(emoji))
+        EmojiCategory.Persisted.recent.addEmoji(emoji)
+    }
+
+    // MARK: - Query refresh timer
+
+    @State private var refreshTimer: Timer?
+
+    private func startRefreshTimer() {
+        guard refreshTimer == nil else { return }
+        query = state.keyboardContext.textDocumentProxy.currentWord ?? ""
+        refreshTimer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { _ in
+            let newQuery = state.keyboardContext.textDocumentProxy.currentWord ?? ""
+            if newQuery != query {
+                query = newQuery
+            }
+        }
+    }
+
+    private func stopRefreshTimer() {
+        refreshTimer?.invalidate()
+        refreshTimer = nil
     }
 }

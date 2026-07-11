@@ -1,11 +1,11 @@
-# OpenDyslexic Keyboard
+# Dyboard
 
 An iOS keyboard extension that renders every key in the [OpenDyslexic](https://opendyslexic.org/) typeface — a font designed to improve readability for readers with dyslexia.
 
 Built with [KeyboardKit](https://github.com/KeyboardKit/KeyboardKit) 9.9.1 and SwiftUI.
 
 - **Repository:** [github.com/th30d0re/DyslexicKeyboard](https://github.com/th30d0re/DyslexicKeyboard)
-- **Privacy Policy:** [th30d0re.github.io/DyslexicKeyboard/privacy-policy.html](https://th30d0re.github.io/DyslexicKeyboard/privacy-policy.html)
+- **Privacy Policy:** [eocon.tech/privacy-policy](https://eocon.tech/privacy-policy)
 
 ## Features
 
@@ -38,7 +38,7 @@ This project contains components under different licenses:
 
 | Component | License | Notes |
 |-----------|---------|-------|
-| App source code (`App/`, `Keyboard/`, `Shared/`) | [MIT](LICENSE) | Your contributions |
+| DyslexicKeyboard | [MIT](LICENSE) | Emmanuel Theodore |
 | OpenDyslexic font files (`Fonts/*.otf`) | [SIL Open Font License 1.1](Fonts/OFL.txt) | Copyright Abbie Gonzalez. Bundled unmodified. |
 | [KeyboardKit](https://github.com/KeyboardKit/KeyboardKit) 9.9.1 | MIT | Daniel Saidi |
 
@@ -56,7 +56,7 @@ When redistributing this project, keep the `Fonts/` directory intact with `OFL.t
 
 Privacy policy (required for keyboard extensions):
 
-- **Hosted URL:** https://th30d0re.github.io/DyslexicKeyboard/privacy-policy.html
+- **Hosted URL:** https://eocon.tech/privacy-policy
 - Paste that URL into **App Store Connect → App Privacy → Privacy Policy URL**
 - In-app access is under **Legal → Privacy Policy**
 
@@ -65,7 +65,7 @@ Also before submitting:
 1. Explain why Full Access is requested (haptic feedback only — the keyboard works without it).
 2. Avoid unverified medical claims about treating dyslexia.
 
-Credits and the full OFL license text are under **Legal → Credits & Licenses** in the app.
+Credits and the full OFL license text are under **Legal → Credits & Licenses** in Dyboard.
 
 ## GitHub Pages
 

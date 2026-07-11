@@ -44,7 +44,7 @@ extension KeyboardApp {
     /// license key is needed for the open-source features.
     static var dyslexic: KeyboardApp {
         .init(
-            name: "OpenDyslexic Keyboard",
+            name: "Dyboard",
             appGroupId: DyslexicSettings.appGroupId
         )
     }

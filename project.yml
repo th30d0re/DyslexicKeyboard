@@ -45,7 +45,7 @@ targets:
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: OpenDyslexic
+        CFBundleDisplayName: Dyboard
         UILaunchScreen: {}
         UIAppFonts:
           - OpenDyslexic-Regular.otf
@@ -80,7 +80,7 @@ targets:
     info:
       path: Keyboard/Info.plist
       properties:
-        CFBundleDisplayName: OpenDyslexic
+        CFBundleDisplayName: Dyboard
         NSExtension:
           NSExtensionPointIdentifier: com.apple.keyboard-service
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController

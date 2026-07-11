@@ -19,16 +19,28 @@ struct DyslexicEmojiKeyboard: View {
     init(
         services: Keyboard.Services,
         state: Keyboard.State,
-        style: Emoji.KeyboardStyle
+        style: Emoji.KeyboardStyle,
+        isSearching: Binding<Bool>
     ) {
         self.services = services
         self.state = state
         self.style = style
+        self._isSearching = isSearching
     }
 
     private let services: Keyboard.Services
     private let state: Keyboard.State
     private let style: Emoji.KeyboardStyle
+
+    @Binding private var isSearching: Bool
+
+    /// A version of the style with one fewer emoji row so the
+    /// added search bar does not make the keyboard too tall.
+    private var compactStyle: Emoji.KeyboardStyle {
+        var copy = style
+        copy.rows = max(1, style.rows - 1)
+        return copy
+    }
 
     @State private var selectedCategoryId: EmojiCategory.ID = EmojiCategory.smileysAndPeople.id
 
@@ -47,6 +59,7 @@ struct DyslexicEmojiKeyboard: View {
 
     var body: some View {
         VStack(spacing: 4) {
+            searchBar
             title
             grid
             menu
@@ -57,6 +70,32 @@ struct DyslexicEmojiKeyboard: View {
             let recent = EmojiCategory.persisted(.recent)
             if recent.hasEmojis { selectedCategoryId = recent.id }
         }
+    }
+
+    /// A search bar that looks like the one in the standard
+    /// iOS emoji keyboard. Tapping it switches to the alphabetic
+    /// keyboard so the user can type a query; results are shown
+    /// in the autocomplete toolbar above the keys.
+    private var searchBar: some View {
+        Button {
+            isSearching = true
+            state.keyboardContext.keyboardType = .alphabetic
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "magnifyingglass")
+                    .font(.system(size: 13))
+                    .foregroundStyle(.secondary)
+                Text("Search")
+                    .font(.custom(OpenDyslexicFont.regular, size: 14))
+                    .foregroundStyle(.secondary)
+                Spacer()
+            }
+            .padding(.horizontal, 8)
+            .padding(.vertical, 6)
+            .background(Color.gray.opacity(0.15), in: Capsule())
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 4)
     }
 
     private var title: some View {
@@ -71,10 +110,10 @@ struct DyslexicEmojiKeyboard: View {
         ScrollView(.horizontal, showsIndicators: false) {
             LazyHGrid(
                 rows: Array(
-                    repeating: GridItem(.fixed(style.itemSize), spacing: 0),
-                    count: style.rows
+                    repeating: GridItem(.fixed(compactStyle.itemSize), spacing: 0),
+                    count: compactStyle.rows
                 ),
-                spacing: style.horizontalItemSpacing
+                spacing: compactStyle.horizontalItemSpacing
             ) {
                 ForEach(selectedCategory.emojis, id: \.char) { emoji in
                     Button {
@@ -82,14 +121,14 @@ struct DyslexicEmojiKeyboard: View {
                         EmojiCategory.Persisted.recent.addEmoji(emoji)
                     } label: {
                         Text(emoji.char)
-                            .font(style.itemFont)
-                            .frame(width: style.itemSize, height: style.itemSize)
+                            .font(compactStyle.itemFont)
+                            .frame(width: compactStyle.itemSize, height: compactStyle.itemSize)
                     }
                     .buttonStyle(.plain)
                 }
             }
         }
-        .frame(height: style.totalHeight)
+        .frame(height: compactStyle.totalHeight)
         .id(selectedCategoryId)   // Reset scroll position on category change.
     }
 

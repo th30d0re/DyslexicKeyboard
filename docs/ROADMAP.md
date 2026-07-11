@@ -1,6 +1,6 @@
 # Roadmap
 
-Feature plans for the OpenDyslexic Keyboard beyond the initial release.
+Feature plans for Dyboard beyond the initial release.
 
 ## 1. Emoji keyboard — ✅ shipped
 

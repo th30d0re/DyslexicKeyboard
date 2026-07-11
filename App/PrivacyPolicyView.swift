@@ -9,14 +9,14 @@ struct PrivacyPolicyView: View {
 
     /// Hosted privacy policy for App Store Connect and in-app link.
     private static let hostedPolicyURL: URL? = URL(
-        string: "https://th30d0re.github.io/DyslexicKeyboard/privacy-policy.html"
+        string: "https://eocon.tech/privacy-policy"
     )
 
     var body: some View {
         List {
             Section {
-                Text("OpenDyslexic Keyboard does not collect, store, or transmit your personal data. Everything runs on your device.")
-                    .font(.custom(OpenDyslexicFont.regular, size: 15))
+                Text("Dyboard does not collect, store, or transmit your personal data. Everything runs on your device.")
+                    .font(.custom(OpenDyslexicFont.regular, size: 14))
             }
 
             Section {
@@ -34,12 +34,13 @@ struct PrivacyPolicyView: View {
                 )
             } header: {
                 Text("What we do not do")
+                    .font(.custom(OpenDyslexicFont.bold, size: 12))
             }
 
             Section {
                 policyRow(
                     title: "Keyboard settings",
-                    detail: "Your preferences — haptic feedback on/off, haptic intensity, and whether word suggestions are shown — are saved locally on your device using Apple's App Group storage. They are shared only between this app and its keyboard extension."
+                    detail: "Your preferences — haptic feedback on/off, haptic intensity, and whether word suggestions are shown — are saved locally on your device using Apple's App Group storage. They are shared only between Dyboard and its keyboard extension."
                 )
                 policyRow(
                     title: "Word suggestions",
@@ -47,6 +48,7 @@ struct PrivacyPolicyView: View {
                 )
             } header: {
                 Text("Data stored on your device")
+                    .font(.custom(OpenDyslexicFont.bold, size: 12))
             }
 
             Section {
@@ -60,8 +62,10 @@ struct PrivacyPolicyView: View {
                 )
             } header: {
                 Text("Allow Full Access")
+                    .font(.custom(OpenDyslexicFont.bold, size: 12))
             } footer: {
-                Text("You can enable or disable Full Access at any time in Settings → General → Keyboard → Keyboards → OpenDyslexic.")
+                Text("You can enable or disable Full Access at any time in Settings → General → Keyboard → Keyboards → Dyboard.")
+                    .font(.custom(OpenDyslexicFont.regular, size: 12))
             }
 
             Section {
@@ -75,27 +79,42 @@ struct PrivacyPolicyView: View {
                 )
                 policyRow(
                     title: "Changes",
-                    detail: "If this policy changes, the updated text will appear in this app and on the hosted policy page linked below."
+                    detail: "If this policy changes, the updated text will appear in Dyboard and on the hosted policy page linked below."
                 )
             } header: {
                 Text("Other")
+                    .font(.custom(OpenDyslexicFont.bold, size: 12))
             }
 
             Section {
-                LabeledContent("Developer") {
+                LabeledContent {
                     Text("Emmanuel")
+                        .font(.custom(OpenDyslexicFont.regular, size: 14))
+                } label: {
+                    Text("Developer")
+                        .font(.custom(OpenDyslexicFont.regular, size: 14))
                 }
-                LabeledContent("Contact") {
+                LabeledContent {
                     Text("Via the App Store listing")
+                        .font(.custom(OpenDyslexicFont.regular, size: 14))
                         .foregroundStyle(.secondary)
+                } label: {
+                    Text("Contact")
+                        .font(.custom(OpenDyslexicFont.regular, size: 14))
                 }
                 if let url = Self.hostedPolicyURL {
                     Link(destination: url) {
-                        Label("View hosted policy", systemImage: "safari")
+                        Label {
+                            Text("View hosted policy")
+                                .font(.custom(OpenDyslexicFont.regular, size: 14))
+                        } icon: {
+                            Image(systemName: "safari")
+                        }
                     }
                 }
             } header: {
                 Text("Contact")
+                    .font(.custom(OpenDyslexicFont.bold, size: 12))
             }
         }
         .navigationTitle("Privacy Policy")
@@ -105,9 +124,9 @@ struct PrivacyPolicyView: View {
     private func policyRow(title: String, detail: String) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title)
-                .font(.custom(OpenDyslexicFont.bold, size: 15))
+                .font(.custom(OpenDyslexicFont.bold, size: 14))
             Text(detail)
-                .font(.footnote)
+                .font(.custom(OpenDyslexicFont.regular, size: 12))
                 .foregroundStyle(.secondary)
         }
         .padding(.vertical, 2)

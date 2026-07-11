@@ -1,9 +1,9 @@
 ---
 layout: default
-title: OpenDyslexic Keyboard
+title: Dyboard
 ---
 
-# OpenDyslexic Keyboard
+# Dyboard
 
 An open-source iOS keyboard extension that renders every key in the [OpenDyslexic](https://opendyslexic.org/) typeface.
 
@@ -14,10 +14,10 @@ An open-source iOS keyboard extension that renders every key in the [OpenDyslexi
 
 ## About
 
-OpenDyslexic is a typeface designed to improve readability for readers with dyslexia. This project wraps it in a standard iOS keyboard with optional word suggestions and haptic feedback.
+OpenDyslexic is a typeface designed to improve readability for readers with dyslexia. Dyboard wraps it in a standard iOS keyboard with optional word suggestions and haptic feedback.
 
 Built with SwiftUI and [KeyboardKit](https://github.com/KeyboardKit/KeyboardKit) 9.9.1.
 
 ## License
 
-Application source code is [MIT licensed](https://github.com/th30d0re/DyslexicKeyboard/blob/main/LICENSE). OpenDyslexic font files are under the [SIL Open Font License 1.1](https://github.com/th30d0re/DyslexicKeyboard/blob/main/Fonts/OFL.txt).
+Dyboard's source code is [MIT licensed](https://github.com/th30d0re/DyslexicKeyboard/blob/main/LICENSE). OpenDyslexic font files are under the [SIL Open Font License 1.1](https://github.com/th30d0re/DyslexicKeyboard/blob/main/Fonts/OFL.txt).
